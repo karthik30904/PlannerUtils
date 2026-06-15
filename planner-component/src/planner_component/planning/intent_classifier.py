@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from planner_component.models.schemas import Intent
 
 
@@ -15,7 +17,7 @@ class IntentClassifier:
     }
 
     def classify(self, objective: str) -> Intent:
-        tokens = set(objective.lower().replace("/", " ").replace("-", " ").split())
+        tokens = set(re.findall(r"[a-z0-9]+", objective.lower()))
         labels = [label for label, keywords in self.KEYWORDS.items() if tokens & keywords]
         if not labels:
             labels = ["general_planning"]

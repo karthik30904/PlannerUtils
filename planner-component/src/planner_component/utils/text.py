@@ -27,8 +27,10 @@ def cosine_similarity(left: list[float] | dict[str, float], right: list[float] |
     if isinstance(left, dict) and isinstance(right, dict):
         keys = set(left) | set(right)
         return sum(left.get(key, 0.0) * right.get(key, 0.0) for key in keys)
-    left_values = list(left) if not isinstance(left, dict) else list(left.values())
-    right_values = list(right) if not isinstance(right, dict) else list(right.values())
+    if isinstance(left, dict) or isinstance(right, dict):
+        return 0.0
+    left_values = list(left)
+    right_values = list(right)
     if not left_values or not right_values or len(left_values) != len(right_values):
         return 0.0
     numerator = sum(a * b for a, b in zip(left_values, right_values))
